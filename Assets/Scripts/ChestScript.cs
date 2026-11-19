@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -32,6 +33,7 @@ public class ChestScript : MonoBehaviour, Interactable
 
             // this stuff was a pain to get working, but this ensures the dropped item has the correct name and sprite!
             droppedItem.name = chosenLoot.lootName;
+            Debug.Log($"Dropped item: {droppedItem.name}");
             SpriteRenderer sr = droppedItem.GetComponent<SpriteRenderer>();
             if (sr != null)
             {
@@ -49,12 +51,13 @@ public class ChestScript : MonoBehaviour, Interactable
         {
             totalWeight += item.dropChance;
         }
-
+        
         // this function generates the random number between the total weight, and looks
         // through the loot table i have set. it drops the item for private void openchest()
         int roll = Random.Range(0, totalWeight);
         int cumulative = 0;
 
+        Debug.Log("Roll: " + roll);
         foreach (Loot item in lootTable)
         {
             cumulative += item.dropChance;
