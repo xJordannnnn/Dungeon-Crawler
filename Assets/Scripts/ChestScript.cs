@@ -1,0 +1,82 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ChestScript : MonoBehaviour, Interactable
+{
+    public bool isOpen { get; private set; }
+    public string ChestID { get; private set; }
+
+    [Header("Loot Settings")]
+    public GameObject droppedItemPrefab;
+    public List<Loot> lootTable = new List<Loot>();
+    public Sprite openedSprite;
+
+    public bool CanInteract()
+    {
+        return !isOpen;
+    }
+
+    public void Interact()
+    {
+        if (!CanInteract()) return;
+        OpenChest();
+    }
+
+    private void OpenChest()
+    {
+        SetOpen(true);
+        Loot chosenLoot = RollLoot();
+        if (chosenLoot != null && droppedItemPrefab != null)
+        {
+            GameObject droppedItem = Instantiate(droppedItemPrefab, transform.position + Vector3.down, Quaternion.identity);
+
+            // this stuff was a pain to get working, but this ensures the dropped item has the correct name and sprite!
+            droppedItem.name = chosenLoot.lootName;
+            SpriteRenderer sr = droppedItem.GetComponent<SpriteRenderer>();
+            if (sr != null)
+            {
+                sr.sprite = chosenLoot.LootSprite;
+            }
+        }
+    }
+
+    private Loot RollLoot()
+    {
+        // if you add the drop chances of all the items in the loot table, it sums the total weight, this makes it easier
+        // to not have the hassle to make the loot table sum up to 100, any assignment of number can be added and it will work regardless
+        int totalWeight = 0;
+        foreach (Loot item in lootTable)
+        {
+            totalWeight += item.dropChance;
+        }
+
+        // this function generates the random number between the total weight, and looks
+        // through the loot table i have set. it drops the item for private void openchest()
+        int roll = Random.Range(0, totalWeight);
+        int cumulative = 0;
+
+        foreach (Loot item in lootTable)
+        {
+            cumulative += item.dropChance;
+            if (roll < cumulative)
+            {
+                return item;
+            }
+        }
+
+        return null;
+    }
+
+    public void SetOpen(bool opened)
+    {
+        if (isOpen = opened)
+        {
+            GetComponent<SpriteRenderer>().sprite = openedSprite;
+        }
+    }
+
+    public void Update()
+    {
+        
+    }
+}
