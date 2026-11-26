@@ -5,11 +5,12 @@ public class EnemyBehaviour : MonoBehaviour
 {
 
     public float moveSpeed;
-    public float slideSpeed = 7f;
     float x_velocity, y_velocity;
     Rigidbody2D rb;
     float patrolTime;
-
+    public bool patrols;
+    public Transform target;
+    public float withinRange;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,15 +23,23 @@ public class EnemyBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (patrolTime <= 0f)
-        {
-            rb.transform.Translate(new Vector2(-1f * Time.deltaTime, 0));
-        }
-        else
-        {
-            rb.transform.Translate(new Vector2(1f * Time.deltaTime, 0));
-        }
+        float dist = Vector2.Distance(target.position, transform.position);
+
+        if (patrols == true)
+            if (patrolTime <= 0f && dist > withinRange)
+            {
+                rb.transform.Translate(new Vector2(-1f * Time.deltaTime, 0));
+            }
+            else if (patrolTime > 0f && dist > withinRange)
+            {
+                rb.transform.Translate(new Vector2(1f * Time.deltaTime, 0));
+            }
+
         
+        if (dist <= withinRange)
+        {
+            transform.position = Vector2.MoveTowards(transform.position, target.transform.position, moveSpeed * Time.deltaTime);
+        }
     }
 
     private IEnumerator EnemyPatrolUpdate()
