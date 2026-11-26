@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 8671656067458933999}
   - component: {fileID: 6656014753801866158}
   - component: {fileID: 812773304767789016}
+  - component: {fileID: 4516630753616034211}
   m_Layer: 0
   m_Name: LootDropped
   m_TagString: Untagged
@@ -250,3 +251,16 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &4516630753616034211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999477109770577500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03eded6b624fc834f8bfea403fefedc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
+  item: {fileID: 0}

@@ -33,6 +33,21 @@ public class ChestScript : MonoBehaviour, Interactable
 
             // this stuff was a pain to get working, but this ensures the dropped item has the correct name and sprite!
             droppedItem.name = chosenLoot.lootName;
+
+            //Added in by Jordan.
+            //Allows the pickup system to identify the loot item and add it to the inventory.
+            //Logs a warning if the dropped item does not have an ItemPickup component.
+            ItemPickup pickup = droppedItem.GetComponent<ItemPickup>();
+
+            if (pickup != null)
+            {
+                pickup.item = chosenLoot;
+            }
+            else
+            {
+                Debug.LogWarning("Dropped item prefab is missing ItemPickup");
+            }
+
             Debug.Log($"Dropped item: {droppedItem.name}");
             SpriteRenderer sr = droppedItem.GetComponent<SpriteRenderer>();
             if (sr != null)
