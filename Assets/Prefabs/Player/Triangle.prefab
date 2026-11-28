@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1531182570952747742}
   - component: {fileID: 2921843618343743967}
   - component: {fileID: 2923938669323932577}
+  - component: {fileID: 2406981819919330503}
   m_Layer: 0
   m_Name: Triangle
   m_TagString: Untagged
@@ -185,3 +186,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &2406981819919330503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3298372965168034436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a11bbb8cecacb7745b0a5a42d09fa125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 5
+  maxArmour: 3
+  currentHealth: 0
+  currentArmour: 0
