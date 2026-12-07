@@ -15,6 +15,9 @@ GameObject:
   - component: {fileID: 2921843618343743967}
   - component: {fileID: 2923938669323932577}
   - component: {fileID: 5626700012044013185}
+  - component: {fileID: 3206167535750885062}
+  - component: {fileID: 4709199304739304151}
+  - component: {fileID: 2287935824353945517}
   m_Layer: 0
   m_Name: Triangle
   m_TagString: Untagged
@@ -198,3 +201,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8c4f29b19bac8b45bc18e7e68c7b9a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
+--- !u!114 &3206167535750885062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3298372965168034436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a11bbb8cecacb7745b0a5a42d09fa125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 5
+  maxArmour: 3
+--- !u!114 &4709199304739304151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3298372965168034436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fc81dda128b3d64f93f42a2f2d4b438, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeedBoost
+  speedMultiplier: 1.5
+  boostDuration: 20
+--- !u!114 &2287935824353945517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3298372965168034436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0aefc927d2a78145832db993f5e1443, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemUse
