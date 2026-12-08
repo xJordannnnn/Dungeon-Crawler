@@ -1348,6 +1348,8 @@ GameObject:
   - component: {fileID: 194609666}
   - component: {fileID: 194609665}
   - component: {fileID: 194609674}
+  - component: {fileID: 194609675}
+  - component: {fileID: 194609676}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1585,7 +1587,7 @@ Transform:
   m_GameObject: {fileID: 194609664}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -28, y: 118.7, z: 0}
+  m_LocalPosition: {x: -5.71, y: -4.23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1604,6 +1606,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed95d4133d8e0df4dae9091e87a110de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeyHolder
+--- !u!114 &194609675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 194609664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0aefc927d2a78145832db993f5e1443, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemUse
+--- !u!114 &194609676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 194609664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fc81dda128b3d64f93f42a2f2d4b438, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeedBoost
+  speedMultiplier: 1.5
+  boostDuration: 20
 --- !u!1 &198826978
 GameObject:
   m_ObjectHideFlags: 0
@@ -7977,7 +8005,7 @@ Transform:
   m_GameObject: {fileID: 903458314}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -28, y: 118.7, z: -10}
+  m_LocalPosition: {x: -5.71, y: -4.23, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7995,7 +8023,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
-  BoundingShape2D: {fileID: 198826980}
+  BoundingShape2D: {fileID: 1540795624}
   Damping: 0.5
   SlowingDistance: 15
   OversizeWindow:
@@ -15507,7 +15535,7 @@ Transform:
   m_GameObject: {fileID: 1368048612}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -28.048943, y: 123.47037, z: -10}
+  m_LocalPosition: {x: -5.9101787, y: -2.22292, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
