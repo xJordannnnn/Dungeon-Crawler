@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -83,9 +84,10 @@ public class PlayerHealth : MonoBehaviour
         return true;
     }
 
-    //Temporary death handling until a game over system is implemented
+    //implemented scene to stop the game because the player has died
     private void Die()
     {
         Debug.Log("Player has died");
+        SceneManager.LoadScene("Scenes/DeathScreen");
     }
 }
