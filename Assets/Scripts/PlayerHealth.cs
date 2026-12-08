@@ -49,27 +49,38 @@ public class PlayerHealth : MonoBehaviour
     }
 
     //Restores one heart without exceeding maximum health
-    public void Heal()
+    //Returns true only when healing is successful
+    public bool Heal()
     {
-        if (currentHealth <=0 || currentHealth >= maxHealth) return;
+        if (currentHealth <=0 || currentHealth >= maxHealth)
+        {
+            return false;
+        }
 
         currentHealth++;
 
         OnHealthChanged?.Invoke();
 
         Debug.Log($"Health restored: {currentHealth}");
+
+        return true;
     }
 
     //Restores one armour point without exceeding maximum armour
-    public void AddArmour()
+    public bool AddArmour()
     {
-        if (currentHealth <= 0 || currentArmour >= maxArmour) return;
+        if (currentHealth <= 0 || currentArmour >= maxArmour)
+        {
+            return false;
+        }
 
         currentArmour++;
 
         OnHealthChanged?.Invoke();
     
         Debug.Log($"Armour increased: {currentArmour}");
+
+        return true;
     }
 
     //Temporary death handling until a game over system is implemented

@@ -15,3 +15,4 @@ MonoBehaviour:
   LootSprite: {fileID: 526689974325045886, guid: 281fdfba45fb88c40aebed96d17e3790, type: 3}
   lootName: Shield
   dropChance: 40
+  lootType: 1

@@ -9,6 +9,7 @@ public class InventoryUI : MonoBehaviour
     public TMP_Text inventoryText;
     public ItemSlotUI itemSlotPrefab;
     public Transform itemSlotContainer;
+    public ItemUse itemUse;
 
     //Finds the players inventory when the scene starts
     private void Awake()
@@ -18,9 +19,19 @@ public class InventoryUI : MonoBehaviour
             inventory = FindAnyObjectByType<Inventory>();
         }
 
+        if (itemUse == null)
+        {
+            itemUse = FindAnyObjectByType<ItemUse>();
+        }
+
         if (inventory == null)
         {
             Debug.LogWarning("InventoryUI could not find an Inventory component");
+        }
+
+        if (itemUse == null)
+        {
+            Debug.LogWarning("InventoryUI could not find an ItemUse component");
         }
     }
     //Hides inventory when the game starts
@@ -94,7 +105,7 @@ public class InventoryUI : MonoBehaviour
         foreach (var entry in inventory.GetItems())
         {
             ItemSlotUI slot = Instantiate(itemSlotPrefab, itemSlotContainer);
-            slot.SetItem(entry.Key, entry.Value);
+            slot.SetItem(entry.Key, entry.Value, itemUse);
         }
     }
 }
