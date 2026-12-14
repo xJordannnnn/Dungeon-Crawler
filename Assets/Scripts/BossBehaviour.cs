@@ -122,8 +122,6 @@ public class BossBehaviour : MonoBehaviour
 
         OnHealthChanged?.Invoke();
 
-        Debug.Log($"Boss health remaining: {currentHealth}");
-
         if (currentHealth <= 0)
         {
             Die();
