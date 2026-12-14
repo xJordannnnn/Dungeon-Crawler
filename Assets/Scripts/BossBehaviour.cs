@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using System;
 
 public class BossBehaviour : MonoBehaviour
 {
@@ -24,9 +25,18 @@ public class BossBehaviour : MonoBehaviour
     //Spawns the projectiles outside the boss collider
     public float projectileSpawnOffset = 3f;
 
+    //Boss health is higher than normal enemies
+    [Min(1f)]
+    public float maxHealth = 10f;
+    public float currentHealth { get; private set; }
+
+    //Changes the boss healkth UI when health changes
+    public event Action OnHealthChanged;
+
     private void Awake()
     {
         bossRigidbody = GetComponent<Rigidbody2D>();
+        currentHealth = maxHealth;
 
         GameObject player = GameObject.FindWithTag("Player");
 
@@ -54,13 +64,13 @@ public class BossBehaviour : MonoBehaviour
             }
 
             //Pick a destination, avoiding the previous point
-            int index = Random.Range(0, teleportPoints.Length);
+            int index = UnityEngine.Random.Range(0, teleportPoints.Length);
 
             if (teleportPoints.Length > 1)
             {
                 while (index == lastTeleportIndex)
                 {
-                    index = Random.Range(0, teleportPoints.Length);
+                    index = UnityEngine.Random.Range(0, teleportPoints.Length);
                 }
             }
 
@@ -102,5 +112,27 @@ public class BossBehaviour : MonoBehaviour
 
             projectile.SetDirection(direction);
         }
+    }
+
+    public void TakeDamageFromPlayer(float damage)
+    {
+        if (currentHealth <= 0 || damage <= 0) return;
+
+        currentHealth = Mathf.Max(0f, currentHealth - damage);
+
+        OnHealthChanged?.Invoke();
+
+        Debug.Log($"Boss health remaining: {currentHealth}");
+
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    //Stops the boss attacks and removes it when defeated
+    private void Die()
+    {
+        Destroy(gameObject);
     }
 }

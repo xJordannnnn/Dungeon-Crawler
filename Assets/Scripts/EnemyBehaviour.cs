@@ -30,7 +30,7 @@ public class EnemyBehaviour : MonoBehaviour
         patrolTime = Random.Range(3f, 4f);
         StartCoroutine(EnemyPatrolUpdate());
 
-        float health = maxHealth;
+        health = maxHealth;
     }
 
     // Update is called once per frame

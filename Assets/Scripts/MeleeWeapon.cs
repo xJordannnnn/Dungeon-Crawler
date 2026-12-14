@@ -13,5 +13,15 @@ public class MeleeWeapon : MonoBehaviour
             Debug.Log("Damage dealt to enemy");
             Debug.Log($"Enemy health: {enemy.health}");
         }
+
+        //ADDED BY JORDAN
+        //Allows player melee attacks to damage the boss
+        BossBehaviour boss = collision.GetComponent<BossBehaviour>();
+
+        if (boss != null)
+        {
+            boss.TakeDamageFromPlayer(damage);
+            Debug.Log("Damage dealth to boss");
+        }
     }
 }
