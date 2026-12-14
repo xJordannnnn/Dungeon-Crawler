@@ -14,6 +14,7 @@ public class EnemyBehaviour : MonoBehaviour
     public float damageCooldown;
     public float damageRange;
     float timer;
+    public float health, maxHealth = 3f;
 
     public PlayerHealth playerHealth;
 
@@ -28,6 +29,8 @@ public class EnemyBehaviour : MonoBehaviour
 
         patrolTime = Random.Range(3f, 4f);
         StartCoroutine(EnemyPatrolUpdate());
+
+        float health = maxHealth;
     }
 
     // Update is called once per frame
@@ -76,6 +79,15 @@ public class EnemyBehaviour : MonoBehaviour
         {
             playerHealth.TakeDamage();
             timer = damageCooldown;
+        }
+    }
+
+    public void TakeDamageFromPlayer(float damage)
+    {
+        health -= damage;
+        if(health <= 0)
+        {
+            Destroy(gameObject);
         }
     }
 }
