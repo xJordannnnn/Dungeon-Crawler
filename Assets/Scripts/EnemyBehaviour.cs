@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyBehaviour : MonoBehaviour
@@ -15,6 +16,9 @@ public class EnemyBehaviour : MonoBehaviour
     public float health, maxHealth = 3f;
     public float stoppingDistance = 0f;
     public LayerMask sightObstacles;
+    bool Alive = true;
+    public List<Loot> lootTable = new List<Loot>();
+    public GameObject droppedItemPrefab;
 
     public PlayerHealth playerHealth;
 
@@ -107,13 +111,76 @@ public class EnemyBehaviour : MonoBehaviour
         }
     }
 
-    //Reduces enemy health and destorys the enemy when the health reaches zero
+    //Reduces enemy health and destroys the enemy when the health reaches zero
     public void TakeDamageFromPlayer(float damage)
     {
         health -= damage;
         if(health <= 0)
         {
+            Alive = false;
+            LootDrops();
             Destroy(gameObject);
         }
+    }
+
+    private void LootDrops()
+    {
+        if (Alive == false)
+        {
+            int dropRoll = Random.Range(0, 100);
+            Debug.Log("Drop chance roll: " +  dropRoll);
+            if (dropRoll <= 15)
+            {
+                Loot chosenLoot = RollLoot();
+                if (chosenLoot != null && droppedItemPrefab != null)
+                {
+                    GameObject droppedItem = Instantiate(droppedItemPrefab, transform.position + Vector3.down, Quaternion.identity);
+
+                    droppedItem.name = chosenLoot.lootName;
+
+                    ItemPickup pickup = droppedItem.GetComponent<ItemPickup>();
+
+                    if (pickup != null)
+                    {
+                        pickup.item = chosenLoot;
+                    }
+                    else
+                    {
+                        Debug.LogWarning("Dropped item prefab is missing ItemPickup");
+                    }
+
+                    Debug.Log($"Dropped item: {droppedItem.name}");
+                    SpriteRenderer sr = droppedItem.GetComponent<SpriteRenderer>();
+                    if (sr != null)
+                    {
+                        sr.sprite = chosenLoot.LootSprite;
+                    }
+                }
+            }
+        }
+    }
+
+    private Loot RollLoot()
+    {
+        int totalWeight = 0;
+        foreach (Loot item in lootTable)
+        {
+            totalWeight += item.dropChance;
+        }
+
+        int roll = Random.Range(0, totalWeight);
+        int cumulative = 0;
+
+        Debug.Log("Roll: " + roll);
+        foreach (Loot item in lootTable)
+        {
+            cumulative += item.dropChance;
+            if (roll < cumulative)
+            {
+                return item;
+            }
+        }
+
+        return null;
     }
 }
