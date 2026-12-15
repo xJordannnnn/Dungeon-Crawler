@@ -992,6 +992,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 95193510}
   direction: 1
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &60377316
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4103,6 +4105,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 388697041}
   direction: 1
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &203346342
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4201,6 +4205,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 315523902}
   direction: 0
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &204853432
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4839,6 +4845,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 913782274}
   direction: 0
+  lensSize: 11
+  cin_camera: {fileID: 903458316}
 --- !u!61 &263901235
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5064,6 +5072,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1409746245}
   direction: 1
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &268782306
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5316,6 +5326,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1069440324}
   direction: 2
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &272187785
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5938,6 +5950,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 939484373}
   direction: 3
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &299849959
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6211,6 +6225,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 2081786054}
   direction: 1
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &313074368
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6508,6 +6524,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1103083401}
   direction: 0
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &334506343
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6611,6 +6629,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1540795624}
   direction: 1
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &361703337
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8378,6 +8398,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 315523902}
   direction: 1
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &455550634
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10255,6 +10277,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 189740190}
   direction: 0
+  lensSize: 11
+  cin_camera: {fileID: 903458316}
 --- !u!61 &562795250
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10785,6 +10809,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 2070010134}
   direction: 0
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &609567872
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11714,6 +11740,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1364939934}
   direction: 0
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &688461227
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -16509,6 +16537,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1157307649}
   direction: 2
+  lensSize: 16
+  cin_camera: {fileID: 903458316}
 --- !u!61 &871011535
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -17270,16 +17300,16 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 903458314}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
   BoundingShape2D: {fileID: 1540795624}
   Damping: 0
-  SlowingDistance: 0
+  SlowingDistance: 5
   OversizeWindow:
-    Enabled: 1
+    Enabled: 0
     MaxWindowSize: 0
     Padding: 0
   m_LegacyMaxWindowSize: -2
@@ -18269,6 +18299,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 388697041}
   direction: 3
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &946904759
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -18743,6 +18775,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 2081786054}
   direction: 3
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &992052526
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -18964,6 +18998,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1888116718}
   direction: 0
+  lensSize: 11
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1002563694
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -19166,6 +19202,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1382547935}
   direction: 3
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1025972485
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -19464,6 +19502,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 2070010134}
   direction: 1
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1048778220
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -20132,6 +20172,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 198826980}
   direction: 2
+  lensSize: 13
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1092974616
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -23092,6 +23134,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1103083401}
   direction: 2
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1107887810
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -23277,6 +23321,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 287053994}
   direction: 2
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1115770118
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -23873,6 +23919,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1888116718}
   direction: 2
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1168405101
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -23966,6 +24014,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 575006848}
   direction: 1
+  lensSize: 16
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1169607906
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -24415,6 +24465,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1382547935}
   direction: 2
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1207141049
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -24600,6 +24652,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1243397188}
   direction: 2
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1216201528
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -24759,6 +24813,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 287053994}
   direction: 0
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1221071399
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -25815,6 +25871,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 198826980}
   direction: 3
+  lensSize: 13
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1305756478
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -29355,7 +29413,7 @@ Transform:
   m_GameObject: {fileID: 1368048612}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.7, y: -4.2, z: -10}
+  m_LocalPosition: {x: -5.990921, y: -1.5212698, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32356,6 +32414,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1561091732}
   direction: 3
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1392784214
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -32619,6 +32679,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1157307649}
   direction: 3
+  lensSize: 16
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1398415290
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -33448,6 +33510,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 575006848}
   direction: 3
+  lensSize: 16
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1458755498
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -36398,7 +36462,7 @@ Transform:
   m_GameObject: {fileID: 1489081571}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.6, y: 5.22, z: 0}
+  m_LocalPosition: {x: 0.6, y: 5.19, z: 0}
   m_LocalScale: {x: 3.4136446, y: 0.16465989, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -36418,6 +36482,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1783905439}
   direction: 0
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1489081574
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -36865,6 +36931,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 913782274}
   direction: 2
+  lensSize: 11
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1502229924
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -37214,6 +37282,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 189740190}
   direction: 1
+  lensSize: 11
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1522297255
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -37430,6 +37500,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 95193510}
   direction: 0
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1537383962
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -37615,6 +37687,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1157307649}
   direction: 1
+  lensSize: 16
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1537958695
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -37919,6 +37993,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 627852631}
   direction: 1
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1559070260
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -38614,6 +38690,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1561091732}
   direction: 2
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1599624869
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -41184,6 +41262,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1888116718}
   direction: 3
+  lensSize: 11
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1768357042
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -44727,6 +44807,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 575006848}
   direction: 2
+  lensSize: 16
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1862786286
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -45461,6 +45543,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 388697041}
   direction: 2
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1912695158
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -46589,6 +46673,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 627852631}
   direction: 3
+  lensSize: 15
+  cin_camera: {fileID: 903458316}
 --- !u!61 &1969270502
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -50292,6 +50378,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 2070010134}
   direction: 3
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &2069312159
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -51312,6 +51400,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 1409746245}
   direction: 0
+  lensSize: 9
+  cin_camera: {fileID: 903458316}
 --- !u!61 &2115752923
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -51436,6 +51526,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 913782274}
   direction: 3
+  lensSize: 12
+  cin_camera: {fileID: 903458316}
 --- !u!61 &2121376097
 BoxCollider2D:
   m_ObjectHideFlags: 0
