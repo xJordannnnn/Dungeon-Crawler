@@ -5,20 +5,19 @@ public class EnemyBehaviour : MonoBehaviour
 {
 
     public float moveSpeed;
-    float x_velocity, y_velocity;
     Rigidbody2D rb;
     float patrolTime;
     public bool patrols;
     public Transform target;
     public float withinRange;
     public float damageCooldown;
-    public float damageRange;
     float timer;
     public float health, maxHealth = 3f;
+    public float stoppingDistance = 0f;
 
     public PlayerHealth playerHealth;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    //Initialises enemy apatrol timing and health
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -28,12 +27,14 @@ public class EnemyBehaviour : MonoBehaviour
         playerHealth = player.GetComponent<PlayerHealth>();
 
         patrolTime = Random.Range(3f, 4f);
-        StartCoroutine(EnemyPatrolUpdate());
-
+        if (patrols)
+        {
+            StartCoroutine(EnemyPatrolUpdate());
+        }
         health = maxHealth;
     }
 
-    // Update is called once per frame
+    //Handles damage cooldown, patroling and chasing the player
     void Update()
     {
         if (timer > 0)
@@ -55,12 +56,13 @@ public class EnemyBehaviour : MonoBehaviour
             }
 
         //Enemy moves towards player location when close enough
-        if (dist <= withinRange)
+        if (dist <= withinRange && dist > stoppingDistance)
         {
             transform.position = Vector2.MoveTowards(transform.position, target.transform.position, moveSpeed * Time.deltaTime);
         }
     }
 
+    //Updates the patrol timer to alternate movement direction
     private IEnumerator EnemyPatrolUpdate()
     {
         while (true)
@@ -82,6 +84,7 @@ public class EnemyBehaviour : MonoBehaviour
         }
     }
 
+    //Reduces enemy health and destorys the enemy when the health reaches zero
     public void TakeDamageFromPlayer(float damage)
     {
         health -= damage;

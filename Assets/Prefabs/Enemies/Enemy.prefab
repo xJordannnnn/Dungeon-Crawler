@@ -15,8 +15,8 @@ GameObject:
   - component: {fileID: 7545760180982323209}
   m_Layer: 0
   m_Name: Enemy
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_TagString: Enemy
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: fac43b84ed04cfc47b979eac11a1192b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5230b3b6591de964f83ffc182b622721, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -170,10 +170,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b84d416cf433be4d8b30e4211244b86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBehaviour
-  moveSpeed: 0
-  patrols: 0
+  moveSpeed: 2
+  patrols: 1
   target: {fileID: 0}
-  withinRange: 0
-  damageCooldown: 0
-  damageRange: 0
+  withinRange: 7
+  damageCooldown: 1.5
+  damageRange: 1
+  health: 3
+  maxHealth: 3
   playerHealth: {fileID: 0}
