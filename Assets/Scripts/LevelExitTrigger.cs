@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class LevelExitTrigger : MonoBehaviour
 {
-    [SerializeField] private BossExitDoor bossExitDoor;
-    [SerializeField] private LevelCompleteUI levelCompleteUI;
+    public BossExitDoor bossExitDoor;
+    public LevelCompleteUI levelCompleteUI;
 
     private bool levelCompleted = false;
 

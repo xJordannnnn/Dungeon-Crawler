@@ -62,7 +62,7 @@ public class RoomEncounter : MonoBehaviour
     {
         encounterStarted = true;
 
-        spawnEnemies();
+        SpawnEnemies();
 
         if (spawnedEnemies.Count > 0)
         {
@@ -75,8 +75,13 @@ public class RoomEncounter : MonoBehaviour
     }
 
     //Spawns a random number of enemies in specific locations
-    private void spawnEnemies()
+    private void SpawnEnemies()
     {
+        if (enemyPrefabs == null || enemyPrefabs.Length == 0 || spawnPoints == null)
+        {
+            return;
+        }
+        
         int enemyCount = Random.Range(minEnemies, maxEnemies +1);
 
         List<Transform> availableSpawnPoints = new List<Transform>(spawnPoints);
@@ -101,8 +106,6 @@ public class RoomEncounter : MonoBehaviour
             //Adds the enemy to the enoucnter lsit
             spawnedEnemies.Add(enemy);
         }
-
-        Debug.Log("Room encounter started, enemies spawned:" + enemyCount);
     }
 
     //Blocks all assigned exits during combat
@@ -112,8 +115,6 @@ public class RoomEncounter : MonoBehaviour
         {
             blocker.SetActive(true);
         }
-
-        Debug.Log("Room exits locked");
     }
 
     //Opens all assigned exits
@@ -131,7 +132,5 @@ public class RoomEncounter : MonoBehaviour
         encounterCleared = true;
 
         UnlockExits();
-
-        Debug.Log("Room cleared, exits unlcoked");
     }
 }

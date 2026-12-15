@@ -9,7 +9,5 @@ public class BossExitDoor : MonoBehaviour
         IsUnlocked = true;
 
         gameObject.SetActive(false);
-
-        Debug.Log("Boss defeated, the exit door is unlocked");
     }
 }

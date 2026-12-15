@@ -23,10 +23,4 @@ public class Loot : ScriptableObject
     //type in the Unity inspector.
     //Existing loot spawning and drop chance are unchanged.
     public LootType lootType;
-
-    public Loot(string lootName, int dropChance)
-    {
-        this.lootName = lootName;
-        this.dropChance = dropChance;
-    }
 }

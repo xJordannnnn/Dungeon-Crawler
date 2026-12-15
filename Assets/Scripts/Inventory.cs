@@ -24,8 +24,6 @@ public class Inventory : MonoBehaviour
             items[item] = 1;
         }
 
-        Debug.Log($"Added {item.lootName}. Quantity: {items[item]}");
-
         OnInventoryChanged?.Invoke();
     }
 
@@ -47,8 +45,6 @@ public class Inventory : MonoBehaviour
             items.Remove(item);
         }
 
-        Debug.Log($"Removed {item.lootName}");
-
         OnInventoryChanged?.Invoke();
 
         return true;
@@ -59,8 +55,11 @@ public class Inventory : MonoBehaviour
     //If found it returns the stored value. If it is not found returns 0.
     public int GetItemCount(Loot item)
     {
-        if (item == null) return 0;
-
+        if (item == null)
+        {
+            return 0;
+        }
+        
         if (items.TryGetValue(item, out int quantity))
         {
             return quantity;

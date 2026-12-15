@@ -8,7 +8,7 @@ public class DetectorInteract : MonoBehaviour
     private Interactable interactableInRange = null;
     public GameObject InteractionIcon;
 
-    void Start()
+    private void Start()
     {
         InteractionIcon.SetActive(false);
     }

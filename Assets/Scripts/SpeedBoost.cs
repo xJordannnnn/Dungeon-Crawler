@@ -4,9 +4,7 @@ using UnityEngine;
 public class SpeedBoost : MonoBehaviour
 {
     //The speed increase and the duration of the potion
-    [Min(1f)]
     public float speedMultiplier = 1.5f;
-    [Min(0.1f)]
     public float boostDuration = 20f;
 
     private PlayerLocomotion playerMovement;
