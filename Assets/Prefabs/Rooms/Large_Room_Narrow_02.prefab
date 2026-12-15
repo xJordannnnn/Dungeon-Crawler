@@ -59,7 +59,7 @@ GameObject:
   - component: {fileID: 881454046457898996}
   - component: {fileID: 2921249063031880906}
   - component: {fileID: 7284989270151840975}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Obstacles
   m_TagString: Obstacle
   m_Icon: {fileID: 0}
@@ -803,7 +803,7 @@ GameObject:
   - component: {fileID: 2231618833088742051}
   - component: {fileID: 7089686280118700061}
   - component: {fileID: 4262451665924365929}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Walls
   m_TagString: Wall
   m_Icon: {fileID: 0}

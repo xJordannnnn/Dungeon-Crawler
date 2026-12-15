@@ -97,3 +97,6 @@ MonoBehaviour:
   attackRange: 9
   attackInterval: 2.5
   projectileSpawnOffset: 1
+  sightObstacles:
+    serializedVersion: 2
+    m_Bits: 8

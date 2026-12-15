@@ -14,6 +14,7 @@ public class EnemyBehaviour : MonoBehaviour
     float timer;
     public float health, maxHealth = 3f;
     public float stoppingDistance = 0f;
+    [SerializeField] private LayerMask sightObstacles;
 
     public PlayerHealth playerHealth;
 
@@ -41,25 +42,47 @@ public class EnemyBehaviour : MonoBehaviour
         {
             timer -= Time.deltaTime;
         }
+
+        if (target == null)
+        {
+            return;
+        }
         
         float dist = Vector2.Distance(target.position, transform.position);
 
-        //Timing for when it patrols left and right
-        if (patrols == true)
-            if (patrolTime <= 0f && dist > withinRange)
+        //Player must be within range and visible
+        bool playerDetected = dist <= withinRange && CanSeePlayer();
+
+        //Continues patroling if the player is not detected
+        if (patrols && !playerDetected)
+        {
+            if (patrolTime <= 0f)
             {
                 rb.transform.Translate(new Vector2(-1f * Time.deltaTime, 0));
             }
-            else if (patrolTime > 0f && dist > withinRange)
+            else
             {
                 rb.transform.Translate(new Vector2(1f * Time.deltaTime, 0));
             }
-
-        //Enemy moves towards player location when close enough
-        if (dist <= withinRange && dist > stoppingDistance)
-        {
-            transform.position = Vector2.MoveTowards(transform.position, target.transform.position, moveSpeed * Time.deltaTime);
         }
+
+        //Chases the player when detected
+        if (playerDetected && dist > stoppingDistance)
+        {
+            transform.position = Vector2.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime);
+        }
+    }
+
+    //Checks whether a wall or obstacle blocks the enemies view
+    private bool CanSeePlayer()
+    {
+        Vector2 direction = target.position - transform.position;
+
+        float distance = direction.magnitude;
+
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, direction.normalized, distance, sightObstacles);
+
+        return hit.collider == null;
     }
 
     //Updates the patrol timer to alternate movement direction

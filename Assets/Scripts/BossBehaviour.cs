@@ -30,6 +30,9 @@ public class BossBehaviour : MonoBehaviour
     public float maxHealth = 10f;
     public float currentHealth { get; private set; }
 
+    //Reference to the locked exit door
+    [SerializeField] private BossExitDoor bossExitDoor;
+
     //Changes the boss healkth UI when health changes
     public event Action OnHealthChanged;
 
@@ -131,6 +134,11 @@ public class BossBehaviour : MonoBehaviour
     //Stops the boss attacks and removes it when defeated
     private void Die()
     {
+        if (bossExitDoor != null)
+        {
+            bossExitDoor.UnlockDoor();
+        }
+
         Destroy(gameObject);
     }
 }

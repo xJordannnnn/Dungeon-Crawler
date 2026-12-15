@@ -8,11 +8,12 @@ TagManager:
   - Obstacle
   - Enemy
   - Door
+  - BossExit
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - SightObstacles
   - Water
   - UI
   - Particles

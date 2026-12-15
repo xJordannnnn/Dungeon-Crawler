@@ -19,9 +19,11 @@ public class transitionLevel : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Player"))
         {
-            confiner.BoundingShape2D = boundaryCollider;
-            confiner.InvalidateBoundingShapeCache();
-            playerposUpdate(collision.gameObject);
+            //COMMENTED OUT BY JORDAN. This part of the code causes the player to jump between some doorways
+            //rather than fluidly walk through This is with CinemachineCamera disabled.
+            //confiner.BoundingShape2D = boundaryCollider;
+            //confiner.InvalidateBoundingShapeCache();
+            //playerposUpdate(collision.gameObject);
             // a lot of this code is to update the camera boundary (unity changed some things and it was a pain to get this working)
         }
     }

@@ -17,6 +17,7 @@ public class RangedEnemyAttack : MonoBehaviour
     //Distance from the enemy the projectile appears
     public float projectileSpawnOffset = 1f;
     private Transform playerTarget;
+    [SerializeField] private LayerMask sightObstacles;
 
     private void Start()
     {
@@ -51,6 +52,15 @@ public class RangedEnemyAttack : MonoBehaviour
             }
 
             Vector2 direction = ((Vector2)playerTarget.position - (Vector2)transform.position).normalized;
+
+            //Checks for walls, obstacles and closed doors
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, distance, sightObstacles);
+
+            //Prevents firing when the enemy cannot see the player
+            if (hit.collider != null)
+            {
+                continue;
+            }
 
             Vector2 spawnPosition = (Vector2)transform.position + direction * projectileSpawnOffset;
 

@@ -175,7 +175,10 @@ MonoBehaviour:
   target: {fileID: 0}
   withinRange: 7
   damageCooldown: 1.5
-  damageRange: 1
   health: 3
   maxHealth: 3
+  stoppingDistance: 0
+  sightObstacles:
+    serializedVersion: 2
+    m_Bits: 8
   playerHealth: {fileID: 0}

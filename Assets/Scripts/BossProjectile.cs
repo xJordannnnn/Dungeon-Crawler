@@ -39,7 +39,7 @@ public class BossProjectile : MonoBehaviour
 
             Destroy(gameObject);
         }
-        else if (collision.CompareTag("Wall") || collision.CompareTag("Obstacle") || collision.CompareTag("Door"))
+        else if (collision.CompareTag("Wall") || collision.CompareTag("Obstacle") || collision.CompareTag("Door") || collision.CompareTag("BossExit"))
         {
             Destroy(gameObject);
         }
