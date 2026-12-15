@@ -4,13 +4,25 @@ using UnityEngine;
 public class transitionLevel : MonoBehaviour
 {
     [SerializeField] PolygonCollider2D boundaryCollider;
-    CinemachineConfiner2D confiner;
     [SerializeField] Direction direction;
+    [SerializeField] float lensSize = 9f;
+    [SerializeField] CinemachineCamera cin_camera;
     enum Direction { Up, Down, Left, Right }
+    CinemachineConfiner2D confiner2D;
 
     private void Awake()
     {
-        confiner = FindAnyObjectByType<CinemachineConfiner2D>();
+        confiner2D = FindAnyObjectByType<CinemachineConfiner2D>();
+
+        if (confiner2D != null)
+        {
+            cin_camera = confiner2D.GetComponent<CinemachineCamera>();
+        }
+
+        if (cin_camera == null)
+        {
+            cin_camera = FindAnyObjectByType<CinemachineCamera>();
+        }
         // the camera boundary stuff is kept in the transitionLevel script because it is only needed when the player enters the trigger, and not when the scene starts.
     }
 
@@ -18,12 +30,23 @@ public class transitionLevel : MonoBehaviour
     {
 
         if (collision.gameObject.CompareTag("Player"))
-        {
-            //COMMENTED OUT BY JORDAN. This part of the code causes the player to jump between some doorways
-            //rather than fluidly walk through This is with CinemachineCamera disabled.
+        { 
+            if (cin_camera != null && lensSize > 0f)
+            {
+                var lens = cin_camera.Lens;
+                lens.OrthographicSize = lensSize;
+                cin_camera.Lens = lens;
+            }
+
+            if (confiner2D != null)
+            {
+                confiner2D.BoundingShape2D = boundaryCollider;
+                confiner2D.InvalidateLensCache();
+                confiner2D.InvalidateBoundingShapeCache();
+            }
             //confiner.BoundingShape2D = boundaryCollider;
             //confiner.InvalidateBoundingShapeCache();
-            //playerposUpdate(collision.gameObject);
+            playerposUpdate(collision.gameObject);
             // a lot of this code is to update the camera boundary (unity changed some things and it was a pain to get this working)
         }
     }
