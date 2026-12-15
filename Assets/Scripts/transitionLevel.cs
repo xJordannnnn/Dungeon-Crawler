@@ -44,6 +44,8 @@ public class transitionLevel : MonoBehaviour
                 confiner2D.InvalidateLensCache();
                 confiner2D.InvalidateBoundingShapeCache();
             }
+
+            // JORDAN'S COMMENTING WAS REMOVED AND ADJUSTED FOR THE NEW CINEMACHINE VERSION, BUT THE CODE BELOW IS WHAT WAS USED BEFORE AND MAY BE USEFUL FOR REFERENCE
             //confiner.BoundingShape2D = boundaryCollider;
             //confiner.InvalidateBoundingShapeCache();
             playerposUpdate(collision.gameObject);
