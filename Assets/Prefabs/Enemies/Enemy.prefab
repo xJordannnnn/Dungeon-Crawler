@@ -181,4 +181,9 @@ MonoBehaviour:
   sightObstacles:
     serializedVersion: 2
     m_Bits: 8
+  lootTable:
+  - {fileID: 11400000, guid: 3b7c71caac7e25d4b8b28e324944cb47, type: 2}
+  - {fileID: 11400000, guid: ab295d5bb6edcbb4b8b597b866208aaa, type: 2}
+  - {fileID: 11400000, guid: d1f0d4c81dd24ef4580472a8a9c2ec1f, type: 2}
+  droppedItemPrefab: {fileID: 1999477109770577500, guid: 28be2a315ec2a1345bbda7b2dabd32b5, type: 3}
   playerHealth: {fileID: 0}
