@@ -14,11 +14,20 @@ public class RangedEnemyAttack : MonoBehaviour
 
     //Distance from the enemy the projectile appears
     public float projectileSpawnOffset = 1f;
+
     private Transform playerTarget;
+    
     public LayerMask sightObstacles;
+
+    //Time the player has to dodge before an attack
+    public float attackWarningDuration = 0.5f;
+
+    private SpriteRenderer enemySprite;
 
     private void Start()
     {
+        enemySprite = GetComponentInChildren<SpriteRenderer>();
+
         GameObject player = GameObject.FindWithTag("Player");
 
         if (player != null)
@@ -36,7 +45,7 @@ public class RangedEnemyAttack : MonoBehaviour
         {
             yield return new WaitForSeconds(attackInterval);
 
-            if (playerTarget == null || projectilePrefab == null)
+            if (playerTarget == null || projectilePrefab == null || enemySprite == null)
             {
                 continue;
             }
@@ -55,6 +64,30 @@ public class RangedEnemyAttack : MonoBehaviour
             RaycastHit2D hit = Physics2D.Raycast(transform.position, direction, distance, sightObstacles);
 
             //Prevents firing when the enemy cannot see the player
+            if (hit.collider != null)
+            {
+                continue;
+            }
+
+            //Sotres the original colour of the enemy
+            Color originalColour = enemySprite.color;
+
+            //Warns the player before attacking
+            enemySprite.color = Color.yellow;
+
+            yield return new WaitForSeconds(attackWarningDuration);
+
+            //Returns enemy to original colour
+            enemySprite.color = originalColour;
+
+            if (playerTarget == null)
+            {
+                continue;
+            }
+
+            //Checks whether an obstacle blocks the projectile
+            hit = Physics2D.Raycast(transform.position, direction, projectileSpawnOffset, sightObstacles);
+
             if (hit.collider != null)
             {
                 continue;

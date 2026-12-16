@@ -173,6 +173,19 @@ MonoBehaviour:
   teleportPoints: []
   teleportInterval: 5
   projectilePrefab: {fileID: 8310713336610416355, guid: c51caad91aab3fa459859c286693e2cd, type: 3}
-  attackInterval: 3
+  attackInterval: 2
   projectileSpawnOffset: 3
-  maxHealth: 10
+  spreadProjectileCount: 5
+  spreadAngle: 80
+  singleProjectileSpeed: 12
+  spreadProjectileSpeed: 8
+  meleeRange: 4
+  meleeAttackInterval: 0.75
+  meleeWarningDuration: 0.3
+  meleeObstacles:
+    serializedVersion: 2
+    m_Bits: 0
+  attackWarningDuration: 0.5
+  meleeWarning: {fileID: 0}
+  maxHealth: 20
+  bossExitDoor: {fileID: 0}

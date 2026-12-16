@@ -68,6 +68,14 @@ PrefabInstance:
       propertyPath: withinRange
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 7545760180982323209, guid: 11003e735b365c74b8d9275444b51b58, type: 3}
+      propertyPath: damageCooldown
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 7545760180982323209, guid: 11003e735b365c74b8d9275444b51b58, type: 3}
+      propertyPath: attackWarningDuration
+      value: 0.1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -62,11 +62,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7545760180982323209, guid: 11003e735b365c74b8d9275444b51b58, type: 3}
       propertyPath: withinRange
-      value: 9
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 7545760180982323209, guid: 11003e735b365c74b8d9275444b51b58, type: 3}
       propertyPath: stoppingDistance
-      value: 4
+      value: 11
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -94,9 +94,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangedEnemyAttack
   projectilePrefab: {fileID: 8310713336610416355, guid: 3dde8849b1f2191428b925466717cdee, type: 3}
-  attackRange: 9
-  attackInterval: 2.5
+  attackRange: 12
+  attackInterval: 1.5
   projectileSpawnOffset: 1
   sightObstacles:
     serializedVersion: 2
     m_Bits: 8
+  attackWarningDuration: 0.2

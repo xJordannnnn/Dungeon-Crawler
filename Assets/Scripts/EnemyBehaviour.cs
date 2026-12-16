@@ -13,10 +13,15 @@ public class EnemyBehaviour : MonoBehaviour
     public float withinRange;
     public float damageCooldown;
     private float timer;
+    public float attackWarningDuration = 0.5f;
+    private SpriteRenderer enemySprite;
+    private bool isAttacking = false;
+    private bool playerInContact = false;
+    public bool canMeleeAttack = true;
     public float health, maxHealth = 3f;
     public float stoppingDistance = 0f;
     public LayerMask sightObstacles;
-    bool Alive = true;
+    private bool Alive = true;
     public List<Loot> lootTable = new List<Loot>();
     public GameObject droppedItemPrefab;
 
@@ -26,6 +31,8 @@ public class EnemyBehaviour : MonoBehaviour
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        enemySprite = GetComponentInChildren<SpriteRenderer>();
 
         GameObject player = GameObject.FindWithTag("Player");
         target = player.transform;
@@ -47,7 +54,8 @@ public class EnemyBehaviour : MonoBehaviour
             timer -= Time.deltaTime;
         }
 
-        if (target == null)
+        //Prevents the enemy from moving whuiole attacking
+        if (target == null || isAttacking)
         {
             return;
         }
@@ -101,20 +109,71 @@ public class EnemyBehaviour : MonoBehaviour
         }
     }
 
-    //When the player collides with the enemy calls TakeDamage
+    //Prepares an attack when the enemy is close enough to the player
     private void OnCollisionStay2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Player") && timer <= 0)
+        if (collision.gameObject.CompareTag("Player") && canMeleeAttack)
+        {
+            playerInContact = true;
+
+            if (timer <= 0 && !isAttacking && Alive)
+            {
+                StartCoroutine(MeleeAttackRoutine());
+            }
+        }
+    }
+
+    //Detects when the player moves away from the enemy
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            playerInContact = false;
+        }
+    }
+
+    //Warns the player before the melee attack
+    private IEnumerator MeleeAttackRoutine()
+    {
+        isAttacking = true;
+
+        Color originalColour = Color.white;
+
+        if (enemySprite != null)
+        {
+            originalColour = enemySprite.color;
+            enemySprite.color = Color.red;
+        }
+
+        //Gives the player time to dodge the attack
+        yield return new WaitForSeconds(attackWarningDuration);
+
+        //Only damages the player if they are still touching the enemy
+        if (playerInContact && playerHealth != null && Alive)
         {
             playerHealth.TakeDamage();
-            timer = damageCooldown;
         }
+
+        //Returns to original colour after atacking
+        if (enemySprite != null)
+        {
+            enemySprite.color = originalColour;
+        }
+
+        timer = damageCooldown;
+        isAttacking = false;
     }
 
     //Reduces enemy health and destroys the enemy when the health reaches zero
     public void TakeDamageFromPlayer(float damage)
     {
+        if (!Alive || damage <= 0)
+        {
+            return;
+        }
+
         health -= damage;
+        
         if(health <= 0)
         {
             Alive = false;
