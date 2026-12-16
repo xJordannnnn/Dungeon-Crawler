@@ -1,3 +1,12 @@
+/*
+ * Reference
+ * Adapted from: "Player Tracking and Camera Bounds - Top Down Unity 2D #4" by Game Code Library (YouTube)
+ * URL: https://youtu.be/kV9rVinFyAk
+ * 
+ * Modifications: Cinemachine Confiner 2D adjusts its Lens size based on the room the player enters, changing it so the screen fills the room full without cutting out.
+ * Many of the camera boundary code was adapted from the original tutorial, but adjusted to fit the new Cinemachine version and the new camera boundary system.
+ */
+
 using Unity.Cinemachine;
 using UnityEngine;
 

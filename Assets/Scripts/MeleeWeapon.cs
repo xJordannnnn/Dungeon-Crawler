@@ -1,3 +1,11 @@
+/*
+ * Reference
+ * Adapted from: "Melee & Ranged Top Down Combat - Unity 2D" by Game Code Library (YouTube)
+ * URL: https://youtu.be/-4bsGg7dVFo
+ * 
+ * Modifications: Adjusted to fit the usage of the game objects, including the enemies and the bosses. Added functionality to allow the player to damage the boss with melee attacks.
+ */
+
 using UnityEngine;
 
 public class MeleeWeapon : MonoBehaviour

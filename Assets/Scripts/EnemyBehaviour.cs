@@ -1,3 +1,11 @@
+/*
+ * Reference
+ * Adapted from: "Melee & Ranged Top Down Combat - Unity 2D" by Game Code Library (YouTube)
+ * URL: https://youtu.be/-4bsGg7dVFo
+ * 
+ * Modifications: Added a loot table to the enemy, allowing it to drop items when killed/eliminated.
+ */
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

@@ -1,3 +1,11 @@
+/*
+ * Reference
+ * Adapted from: "Add an Interaction System to your Game - Top Down Unity 2D #16" by Game Code Library (YouTube)
+ * URL: https://youtu.be/MPP9GLp44Pc
+ * 
+ * Modifications: Added a loot table to the chest, and a random drop chance is calculated when the chest is opened. The chest will drop a random item from the loot table, and ensure it has components to pick up the item.
+ */
+
 using JetBrains.Annotations;
 using System.Collections.Generic;
 using UnityEngine;

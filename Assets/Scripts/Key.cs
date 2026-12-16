@@ -1,3 +1,11 @@
+/*
+ * Reference
+ * Adapted from: "4 Ways to Interact with Doors in Unity! (Key, Button, Auto, Pressure)" by Code Monkey (YouTube)
+ * URL: https://youtu.be/BJ4bNFPuDWA
+ * 
+ * Modifications: Added a whole array of different colored keys for progression and variety.
+ */
+
 using UnityEngine;
 
 public class Key : MonoBehaviour
