@@ -27,8 +27,16 @@ public class BossBehaviour : MonoBehaviour
     public int spreadProjectileCount = 5;
     public float spreadAngle = 80f;
 
+    //Movement speeds for the projectile attacks
+    public float singleProjectileSpeed = 12f;
+    public float spreadProjectileSpeed = 8f;
+
     //Settings for melee attack
     public float meleeRange = 4f;
+
+    //Timings for melee attacks
+    public float meleeAttackInterval = 0.75f;
+    public float meleeWarningDuration = 0.3f;
 
     //Obstacles block melee attacks
     public LayerMask meleeObstacles;
@@ -123,7 +131,14 @@ public class BossBehaviour : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(attackInterval);
+            float waitTime = attackInterval;
+
+            if (playerTarget != null && Vector2.Distance(transform.position, playerTarget.position) <= meleeRange)
+            {
+                waitTime = meleeAttackInterval;
+            }
+
+            yield return new WaitForSeconds(waitTime);
 
             if (playerTarget == null || projectilePrefab == null || bossSprite == null)
             {
@@ -150,7 +165,7 @@ public class BossBehaviour : MonoBehaviour
                     meleeWarning.SetActive(true);
                 }
 
-                yield return new WaitForSeconds(attackWarningDuration);
+                yield return new WaitForSeconds(meleeWarningDuration);
 
                 MeleeAttack();
 
@@ -162,7 +177,7 @@ public class BossBehaviour : MonoBehaviour
             else
             {
                 //Randomly selects a projectile attack
-                int attackType = UnityEngine.Random.Range(0,2);
+                int attackType = UnityEngine.Random.Range(0, 2);
 
                 if (attackType == 0)
                 {
@@ -170,7 +185,7 @@ public class BossBehaviour : MonoBehaviour
 
                     yield return new WaitForSeconds(attackWarningDuration);
 
-                    SpawnProjectile(direction);
+                    SpawnProjectile(direction, singleProjectileSpeed);
                 }
                 else
                 {
@@ -204,7 +219,7 @@ public class BossBehaviour : MonoBehaviour
 
             Vector2 projectileDirection = Quaternion.Euler(0, 0, angle) * direction;
 
-            SpawnProjectile(projectileDirection);
+            SpawnProjectile(projectileDirection, spreadProjectileSpeed);
         }
     }
 
@@ -238,18 +253,22 @@ public class BossBehaviour : MonoBehaviour
     }
 
     //Spawns a projectile in a specific direction
-    private void SpawnProjectile(Vector2 direction)
+    private void SpawnProjectile(Vector2 direction, float speed)
     {
         Vector2 spawnPosition = (Vector2)transform.position + direction * projectileSpawnOffset;
 
         BossProjectile projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
 
+        projectile.moveSpeed = speed;
         projectile.SetDirection(direction);
     }
 
     public void TakeDamageFromPlayer(float damage)
     {
-        if (currentHealth <= 0 || damage <= 0) return;
+        if (currentHealth <= 0 || damage <= 0)
+        {
+            return;
+        }
 
         currentHealth = Mathf.Max(0f, currentHealth - damage);
 
