@@ -1,3 +1,10 @@
+/*
+ * Reference
+ * Adapted from: "Melee & Ranged Top Down Combat - Unity 2D" by Game Code Library (YouTube)
+ * URL: https://youtu.be/-4bsGg7dVFo
+ * 
+ * Modifications: Implemented alongside visual slash attack for visual clarity when the player attacks.
+ */
 using UnityEngine;
 
 public class MeleeAttack : MonoBehaviour
