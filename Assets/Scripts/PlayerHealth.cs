@@ -5,9 +5,7 @@ using UnityEngine.SceneManagement;
 public class PlayerHealth : MonoBehaviour
 {
     //Maximum health and armour a player can have.
-    [Min(1)]
     public int maxHealth = 5;
-    [Min(0)]
     public int maxArmour = 3;
 
     //Current player health and armour
@@ -31,14 +29,10 @@ public class PlayerHealth : MonoBehaviour
         if (currentArmour > 0)
         {
             currentArmour--;
-
-            Debug.Log($"Armour remaining: {currentArmour}");
         }
         else
         {
             currentHealth--;
-
-            Debug.Log($"Health remaining: {currentHealth}");
         }
 
         OnHealthChanged?.Invoke();
@@ -62,8 +56,6 @@ public class PlayerHealth : MonoBehaviour
 
         OnHealthChanged?.Invoke();
 
-        Debug.Log($"Health restored: {currentHealth}");
-
         return true;
     }
 
@@ -78,8 +70,6 @@ public class PlayerHealth : MonoBehaviour
         currentArmour++;
 
         OnHealthChanged?.Invoke();
-    
-        Debug.Log($"Armour increased: {currentArmour}");
 
         return true;
     }
@@ -87,7 +77,6 @@ public class PlayerHealth : MonoBehaviour
     //implemented scene to stop the game because the player has died
     private void Die()
     {
-        Debug.Log("Player has died");
         SceneManager.LoadScene("Scenes/DeathScreen");
     }
 }

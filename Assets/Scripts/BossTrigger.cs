@@ -6,14 +6,14 @@ public class BossTrigger : MonoBehaviour
     public BossBehaviour Boss;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         Boss.gameObject.SetActive(false);
     }
 
-    public void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player") && hasSpawned == false)
+        if (collision.CompareTag("Player") && !hasSpawned)
         {
             Boss.gameObject.SetActive(true);
             hasSpawned = true;

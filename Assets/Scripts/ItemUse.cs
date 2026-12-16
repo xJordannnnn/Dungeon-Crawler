@@ -30,7 +30,7 @@ public class ItemUse : MonoBehaviour
         bool successful = false;
 
         //Chooses which effect to apply based on the Loot asset
-        switch(item.lootType)
+        switch (item.lootType)
         {
             case LootType.Health:
                 if (playerHealth != null)
@@ -45,7 +45,7 @@ public class ItemUse : MonoBehaviour
                 }
                 break;
             case LootType.SpeedPotion:
-                if (speedBoost != null && playerHealth != null && playerHealth.currentHealth >0)
+                if (speedBoost != null && playerHealth != null && playerHealth.currentHealth > 0)
                 {
                     successful = speedBoost.ActivateBoost();
                 }

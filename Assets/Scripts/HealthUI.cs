@@ -49,19 +49,40 @@ public class HealthUI : MonoBehaviour
     //Updates icon transparency based on the current values
     private void UpdateDisplay()
     {
-        if (playerHealth == null) return;
-        
+        if (playerHealth == null)
+        {
+            return;
+        }
+
         for (int i = 0; i < heartIcons.Length; i++)
         {
             Color color = heartIcons[i].color;
-            color.a = i < playerHealth.currentHealth ? 1f : 0.25f;
+
+            if (i < playerHealth.currentHealth)
+            {
+                color.a = 1f;
+            }
+            else
+            {
+                color.a = 0.25f;
+            }
+
             heartIcons[i].color = color;
         }
 
         for (int i = 0; i < armourIcons.Length; i++)
         {
             Color color = armourIcons[i].color;
-            color.a = i < playerHealth.currentArmour ? 1f : 0.25f;
+
+            if (i < playerHealth.currentArmour)
+            {
+                color.a = 1f;
+            }
+            else
+            {
+                color.a = 0.25f;
+            }
+
             armourIcons[i].color = color;
         }
     }

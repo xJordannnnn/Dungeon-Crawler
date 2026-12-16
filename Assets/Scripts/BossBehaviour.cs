@@ -8,7 +8,6 @@ public class BossBehaviour : MonoBehaviour
     public Transform[] teleportPoints;
 
     //Time between each teleport
-    [Min(0.1f)]
     public float teleportInterval = 5f;
 
     private Rigidbody2D bossRigidbody;
@@ -19,19 +18,37 @@ public class BossBehaviour : MonoBehaviour
     private Transform playerTarget;
 
     //Time between projectile attacks
-    [Min(0.1f)]
     public float attackInterval = 3f;
 
     //Spawns the projectiles outside the boss collider
     public float projectileSpawnOffset = 3f;
 
+    //Settings for the spread projectile attack
+    public int spreadProjectileCount = 5;
+    public float spreadAngle = 80f;
+
+    //Settings for melee attack
+    public float meleeRange = 4f;
+
+    //Obstacles block melee attacks
+    public LayerMask meleeObstacles;
+
+    //Time the player has to react before an attack
+    public float attackWarningDuration = 0.75f;
+
+    //Visual indicators for incoming attacks
+    public GameObject meleeWarning;
+    private SpriteRenderer bossSprite;
+
+    //Prevents teleporting during an attack
+    private bool isAttacking = false;
+
     //Boss health is higher than normal enemies
-    [Min(1f)]
     public float maxHealth = 10f;
     public float currentHealth { get; private set; }
 
     //Reference to the locked exit door
-    [SerializeField] private BossExitDoor bossExitDoor;
+    public BossExitDoor bossExitDoor;
 
     //Changes the boss healkth UI when health changes
     public event Action OnHealthChanged;
@@ -39,6 +56,7 @@ public class BossBehaviour : MonoBehaviour
     private void Awake()
     {
         bossRigidbody = GetComponent<Rigidbody2D>();
+        bossSprite = GetComponentInChildren<SpriteRenderer>();
         currentHealth = maxHealth;
 
         GameObject player = GameObject.FindWithTag("Player");
@@ -46,6 +64,11 @@ public class BossBehaviour : MonoBehaviour
         if (player != null)
         {
             playerTarget = player.transform;
+        }
+
+        if (meleeWarning != null)
+        {
+            meleeWarning.SetActive(false);
         }
     }
 
@@ -60,6 +83,12 @@ public class BossBehaviour : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(teleportInterval);
+
+            //Waits until the boss has finished the attackj
+            while (isAttacking)
+            {
+                yield return null;
+            }
 
             if (teleportPoints == null || teleportPoints.Length == 0)
             {
@@ -96,25 +125,126 @@ public class BossBehaviour : MonoBehaviour
         {
             yield return new WaitForSeconds(attackInterval);
 
-            if (playerTarget == null || projectilePrefab == null)
+            if (playerTarget == null || projectilePrefab == null || bossSprite == null)
             {
                 continue;
             }
 
+            isAttacking = true;
+
+            float distance = Vector2.Distance(transform.position, playerTarget.position);
+
             //Calculate the direction from the boss to the player
             Vector2 direction = ((Vector2)playerTarget.position - (Vector2)transform.position).normalized;
 
-            //Spawns the projectile outside the boss collider
-            Vector2 spawnPosition = (Vector2)transform.position + direction * projectileSpawnOffset;
+            //Stores the original boss colour
+            Color originalColour = bossSprite.color;
 
-            BossProjectile projectile = Instantiate (
-                projectilePrefab,
-                spawnPosition,
-                Quaternion.identity
-            );
+            //Uses melee when the player is close enough
+            if (distance <= meleeRange)
+            {
+                bossSprite.color = Color.red;
 
-            projectile.SetDirection(direction);
+                if (meleeWarning != null)
+                {
+                    meleeWarning.SetActive(true);
+                }
+
+                yield return new WaitForSeconds(attackWarningDuration);
+
+                MeleeAttack();
+
+                if (meleeWarning != null)
+                {
+                    meleeWarning.SetActive(false);
+                }
+            }
+            else
+            {
+                //Randomly selects a projectile attack
+                int attackType = UnityEngine.Random.Range(0,2);
+
+                if (attackType == 0)
+                {
+                    bossSprite.color = Color.yellow;
+
+                    yield return new WaitForSeconds(attackWarningDuration);
+
+                    SpawnProjectile(direction);
+                }
+                else
+                {
+                    bossSprite.color = Color.magenta;
+
+                    yield return new WaitForSeconds(attackWarningDuration);
+
+                    SpreadProjectileAttack(direction);
+                }
+            }
+
+            //Restores the boss colour after attacking
+            bossSprite.color = originalColour;
+
+            isAttacking = false;
         }
+    }
+
+    //Fires multiple projectiles in a spread pattern
+    private void SpreadProjectileAttack(Vector2 direction)
+    {
+        int projectileCount = Mathf.Max(2, spreadProjectileCount);
+
+        float angleStep = spreadAngle / (projectileCount - 1);
+
+        float startAngle = -spreadAngle / 2f;
+
+        for (int i = 0; i < projectileCount; i++)
+        {
+            float angle = startAngle + angleStep * i;
+
+            Vector2 projectileDirection = Quaternion.Euler(0, 0, angle) * direction;
+
+            SpawnProjectile(projectileDirection);
+        }
+    }
+
+    //Damages player if they are within melee range
+    private void MeleeAttack()
+    {
+        if (playerTarget == null)
+        {
+            return;
+        }
+
+        float distance = Vector2.Distance(transform.position, playerTarget.position);
+
+        if (distance <= meleeRange)
+        {
+            //Checks if an obstacle is between the boss and player
+            RaycastHit2D hit = Physics2D.Linecast(transform.position, playerTarget.position, meleeObstacles);
+
+            if (hit.collider != null)
+            {
+                return;
+            }
+            
+            PlayerHealth playerHealth = playerTarget.GetComponent<PlayerHealth>();
+
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage();
+            }
+        }
+    }
+
+    //Spawns a projectile in a specific direction
+    private void SpawnProjectile(Vector2 direction)
+    {
+        Vector2 spawnPosition = (Vector2)transform.position + direction * projectileSpawnOffset;
+
+        BossProjectile projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
+
+        projectile.SetDirection(direction);
     }
 
     public void TakeDamageFromPlayer(float damage)

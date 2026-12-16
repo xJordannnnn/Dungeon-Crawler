@@ -4,8 +4,8 @@ using TMPro;
 
 public class LevelCompleteUI : MonoBehaviour
 {
-    [SerializeField] private GameObject levelCompletePanel;
-    [SerializeField] private TMP_Text descriptionText;
+    public GameObject levelCompletePanel;
+    public TMP_Text descriptionText;
 
     //Hides the level completion UI when the game starts
     private void Start()

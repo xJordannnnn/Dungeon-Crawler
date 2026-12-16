@@ -6,17 +6,16 @@ public class EnemyBehaviour : MonoBehaviour
 {
 
     public float moveSpeed;
-    Rigidbody2D rb;
-    float patrolTime;
+    private Rigidbody2D rb;
+    private float patrolTime;
     public bool patrols;
     public Transform target;
     public float withinRange;
     public float damageCooldown;
-    float timer;
+    private float timer;
     public float health, maxHealth = 3f;
     public float stoppingDistance = 0f;
-
-    [SerializeField] private LayerMask sightObstacles;
+    public LayerMask sightObstacles;
     bool Alive = true;
     public List<Loot> lootTable = new List<Loot>();
     public GameObject droppedItemPrefab;
@@ -24,7 +23,7 @@ public class EnemyBehaviour : MonoBehaviour
     public PlayerHealth playerHealth;
 
     //Initialises enemy apatrol timing and health
-    void Start()
+    private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
 
@@ -41,7 +40,7 @@ public class EnemyBehaviour : MonoBehaviour
     }
 
     //Handles damage cooldown, patroling and chasing the player
-    void Update()
+    private void Update()
     {
         if (timer > 0)
         {

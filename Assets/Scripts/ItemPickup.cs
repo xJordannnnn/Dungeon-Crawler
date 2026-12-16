@@ -17,8 +17,11 @@ public class ItemPickup : MonoBehaviour, Interactable
     //Adds the item to the players inventory and removes the dropped item from the world after collection.
     public void Interact()
     {
-        if (!CanInteract()) return;
-
+        if (!CanInteract())
+        {
+            return;
+        }
+        
         Inventory inventory = FindAnyObjectByType<Inventory>();
 
         if (inventory == null)

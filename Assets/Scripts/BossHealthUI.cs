@@ -31,6 +31,11 @@ public class BossHealthUI : MonoBehaviour
     //Show the health bar only while the boss fight is active
     private void Update()
     {
+        if (healthBarPanel == null)
+        {
+            return;
+        }
+        
         bool bossActive = boss != null && boss.gameObject.activeInHierarchy && boss.currentHealth > 0;
 
         if (healthBarPanel.activeSelf != bossActive)

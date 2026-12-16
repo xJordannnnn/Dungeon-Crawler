@@ -7,17 +7,15 @@ public class RangedEnemyAttack : MonoBehaviour
     public BossProjectile projectilePrefab;
 
     //Distance an enemy can fire from
-    [Min(0.1f)]
     public float attackRange = 9f;
 
     //Time between projectile attacks
-    [Min(0.1f)]
     public float attackInterval = 2.5f;
 
     //Distance from the enemy the projectile appears
     public float projectileSpawnOffset = 1f;
     private Transform playerTarget;
-    [SerializeField] private LayerMask sightObstacles;
+    public LayerMask sightObstacles;
 
     private void Start()
     {

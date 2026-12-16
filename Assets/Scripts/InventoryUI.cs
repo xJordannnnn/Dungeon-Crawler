@@ -93,6 +93,10 @@ public class InventoryUI : MonoBehaviour
     //Creates a slot for each item and assigns its sprite and quantity.
     private void UpdateInventoryDisplay()
     {
+        if (inventory == null)
+        {
+            return;
+        }
 
         //Clears the previous item description when inventory contents change
         itemDescription.text = "";
