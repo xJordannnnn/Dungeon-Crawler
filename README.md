@@ -12,17 +12,20 @@ OS Platform: Windows 64-bit ONLY
 Playable Build: GitHub Release
 
 System Credentials and Access: NONE
-This is a single player offline game with no forms of authentication or network authorisation neded.
+This is a single player offline game with no forms of authentication or network authorisation needed.
 
 Third-party assets and Attributions
 
 Sprites / Art: https://pixel-boy.itch.io/ninja-adventure-asset-pack
+Tiles: https://subtlecorpse.itch.io/tgod-creepy-crypt
 
 Unity Packages used:
 - Cinemachine
 - TextMeshPro
 - Input Systems (Old and New)
 - Particle System
+- 2D Tilemap Editor
+- Unity UI
 
 References:
 Add an Interaction System to your Game - Top Down Unity 2D #16 by Game Code Library (YouTube) 
@@ -40,3 +43,19 @@ URL: https://youtu.be/BJ4bNFPuDWA
 Player Tracking and Camera Bounds - Top Down Unity 2D #4 by Game Code Library (YouTube)
 URL: https://youtu.be/kV9rVinFyAk
 "Helped with making the confinement camera system work alongside the cinemachine camera system"
+
+How to make Line of Sight in Unity 2D with Raycast
+https://www.youtube.com/watch?v=xDg2pxqJHq4
+"Helped with adding a line of sight to enemies so they would not chase or attack when behind walls or obstacles"
+
+What are Events? (C# Basics)
+https://www.youtube.com/watch?v=OuZrhykVytg
+"Helped with understanding how events work when changes happen to boss health"
+
+Unity 2D Top Down Bullet Hell Tutorial
+https://www.youtube.com/watch?v=OxDMHn1o0LA
+"Helped when creating the spread projectile shot that the boss uses"
+
+Data Structures For Game Devs: Dictionaries | Unity Tutorial (Part 3) 
+https://www.youtube.com/watch?v=vditeSiJdSY
+"Helped in better understanding how dictionaries work with an inventory system"
