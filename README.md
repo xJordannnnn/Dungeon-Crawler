@@ -1,5 +1,7 @@
 Unity version: 6000.6.6f1
 
+GITHUB RELEASE V1.0 = https://github.com/xJordannnnn/Dungeon-Crawler/releases/tag/v1.0-release
+
 Module - Computing Group Project
 Team Name and Number - DH2
 
