@@ -62,6 +62,31 @@ public class ChestScript : MonoBehaviour, Interactable
             {
                 sr.sprite = chosenLoot.LootSprite;
             }
+
+            // added by konrad
+            // this section checks if the dropped item has a ParticleSystem component and sets its color based on the type of item dropped
+            // it ensures the effect is played when dropped, so if it was accidentally disabled beforehand, it prompts it to start when the droppeditem is instantiated.
+
+            ParticleSystem particleSystem = droppedItem.GetComponent<ParticleSystem>();
+            if (particleSystem != null && sr != null)
+            {
+                var main = particleSystem.main;
+                
+                if (droppedItem.name.Contains("Health"))
+                {
+                    main.startColor = Color.red;
+                }
+                else if (droppedItem.name.Contains("Shield"))
+                {
+                    main.startColor = Color.blue;
+                }
+                else if (droppedItem.name.Contains("Potion"))
+                {
+                    main.startColor = Color.white;
+                }
+                particleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                particleSystem.Play();
+            }
         }
     }
 
