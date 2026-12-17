@@ -73,6 +73,10 @@ PrefabInstance:
       value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 7545760180982323209, guid: 11003e735b365c74b8d9275444b51b58, type: 3}
+      propertyPath: droppedItemPrefab
+      value: 
+      objectReference: {fileID: 2791125031303194315, guid: 8d54eb26a0d112c469990578e4f12ca8, type: 3}
+    - target: {fileID: 7545760180982323209, guid: 11003e735b365c74b8d9275444b51b58, type: 3}
       propertyPath: attackWarningDuration
       value: 0.1
       objectReference: {fileID: 0}
