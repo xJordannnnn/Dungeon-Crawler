@@ -6355,7 +6355,7 @@ Transform:
   m_GameObject: {fileID: 194609664}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.5, y: -4.3, z: 0}
+  m_LocalPosition: {x: -5.88, y: -4.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -26158,7 +26158,7 @@ Transform:
   m_GameObject: {fileID: 903458314}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.5, y: -4.3, z: -10}
+  m_LocalPosition: {x: -5.88, y: -4.3, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -30119,7 +30119,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 198826980}
   direction: 2
-  lensSize: 13
+  lensSize: 11
   cin_camera: {fileID: 903458316}
 --- !u!61 &1092974616
 BoxCollider2D:
@@ -35834,7 +35834,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   boundaryCollider: {fileID: 198826980}
   direction: 3
-  lensSize: 13
+  lensSize: 11
   cin_camera: {fileID: 903458316}
 --- !u!61 &1305756478
 BoxCollider2D:
@@ -40392,7 +40392,7 @@ Transform:
   m_GameObject: {fileID: 1368048612}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.990903, y: -1.5212698, z: -10}
+  m_LocalPosition: {x: -5.990921, y: -1.5212708, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
